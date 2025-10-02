@@ -1,0 +1,48 @@
+#the following commands set up a linux machine in the way that I use it. As I 
+#have a strong preference towards debian-based distributions, these scripts use
+#the apt package manager - a debian and debian-based package manager. 
+
+### to install these things, copy and paste the follow sections into the terminal.
+# any line with a '#' is a comment in bash and will not run. 
+
+#install dependencies
+
+sudo apt install curl
+sudo apt install snapd
+
+# office and productivity
+sudo apt install libreoffice-core && sudo apt install inkscape && sudo snap install sublime-text --classic && sudo snap install outlook-for-linux --edge && sudo snap install teams-for-linux --edge && sudo snap install spotify
+
+
+
+### code stuff
+
+sudo apt install git
+
+
+####### VSCODE
+
+sudo apt-get install wget gpg
+wget -qO- https://packages.microsoft.com/keys/microsoft.asc | gpg --dearmor > packages.microsoft.gpg
+sudo install -D -o root -g root -m 644 packages.microsoft.gpg /etc/apt/keyrings/packages.microsoft.gpg
+echo "deb [arch=amd64,arm64,armhf signed-by=/etc/apt/keyrings/packages.microsoft.gpg] https://packages.microsoft.com/repos/code stable main" |sudo tee /etc/apt/sources.list.d/vscode.list > /dev/null
+rm -f packages.microsoft.gpg
+
+
+sudo apt install apt-transport-https
+sudo apt update
+sudo apt install code # or code-insiders
+
+
+
+#### PYTHON
+
+# to install anaconda go to this website: https://repo.anaconda.com/archive/
+#if curl not installed, uncomment the following command. 
+sudo apt install curl
+
+curl -O https://repo.anaconda.com/archive/Anaconda3-2024.06-1-Linux-x86_64.sh 
+
+bash ~/Downloads/Anaconda3-2025.06-0-Linux-x86_64.sh
+
+#make sure to run [yes] for all questions
